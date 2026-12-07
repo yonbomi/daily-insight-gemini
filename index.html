@@ -1,0 +1,1096 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Daily Insight" />
+  <meta name="theme-color" content="#111111" id="theme-color-meta" />
+  <title>Daily Insight — 매일의 구조적 통찰과 3대 사고력 훈련</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <style>
+    :root {
+      --bg: #111111;
+      --bg-elevated: #191919;
+      --bg-card: #161616;
+      --bg-subtle: #202020;
+      --text: #eae7e1;
+      --text-secondary: #a7a299;
+      --text-muted: #736f68;
+      --border: #262626;
+      --border-strong: #343434;
+      --accent: #d97757;
+      --accent-soft: rgba(217, 119, 87, 0.14);
+      --accent-text: #e69276;
+      --chip-active-bg: #eae7e1;
+      --chip-active-text: #111111;
+      --header-bg: rgba(17, 17, 17, 0.9);
+      --shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+      --font-sans: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+      --font-serif: "Noto Serif KR", Georgia, "Times New Roman", serif;
+      --body-size: 17px;
+      --body-lh: 1.88;
+      --max-w: 680px;
+    }
+
+    [data-theme="light"] {
+      --bg: #faf9f6;
+      --bg-elevated: #ffffff;
+      --bg-card: #ffffff;
+      --bg-subtle: #f1efe9;
+      --text: #1c1b18;
+      --text-secondary: #57544d;
+      --text-muted: #8a867e;
+      --border: #e7e4dc;
+      --border-strong: #d5d1c7;
+      --accent: #b85332;
+      --accent-soft: rgba(184, 83, 50, 0.1);
+      --accent-text: #a14527;
+      --chip-active-bg: #1c1b18;
+      --chip-active-text: #faf9f6;
+      --header-bg: rgba(250, 249, 246, 0.92);
+      --shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding-bottom: env(safe-area-inset-bottom);
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    button {
+      font-family: inherit;
+      color: inherit;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 0;
+    }
+
+    /* Reading Progress Bar */
+    .progress-track {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2.5px;
+      background: transparent;
+      z-index: 120;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.2s ease;
+    }
+    .progress-track.visible {
+      opacity: 1;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--accent);
+      transition: width 0.08s linear;
+    }
+
+    /* Container */
+    .container {
+      width: 100%;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* List Header */
+    .list-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--header-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      padding-top: env(safe-area-inset-top);
+    }
+    .list-header-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      min-width: 0;
+    }
+    .brand-title {
+      font-family: var(--font-serif);
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin: 0;
+      white-space: nowrap;
+    }
+    .brand-badge {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent-text);
+      white-space: nowrap;
+    }
+
+    .icon-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text);
+      transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+      flex-shrink: 0;
+    }
+    .icon-btn:active {
+      transform: scale(0.95);
+    }
+    .icon-btn svg {
+      width: 19px;
+      height: 19px;
+      stroke-width: 1.8;
+    }
+
+    /* Category Filter Chips */
+    .filter-wrap {
+      padding: 18px 0 8px;
+    }
+    .filter-scroll {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      padding: 2px 20px 6px;
+      max-width: var(--max-w);
+      margin: 0 auto;
+    }
+    .filter-scroll::-webkit-scrollbar {
+      display: none;
+    }
+    .filter-chip {
+      min-height: 40px;
+      padding: 0 16px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 13.5px;
+      font-weight: 500;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+      flex-shrink: 0;
+    }
+    .filter-chip.active {
+      background: var(--chip-active-bg);
+      color: var(--chip-active-text);
+      border-color: var(--chip-active-bg);
+      font-weight: 600;
+    }
+
+    .count-row {
+      padding: 12px 0 14px;
+      font-size: 13px;
+      color: var(--text-muted);
+      border-bottom: 1px solid var(--border);
+    }
+
+    /* Post List */
+    .post-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .post-item {
+      border-bottom: 1px solid var(--border);
+    }
+    .post-card {
+      width: 100%;
+      text-align: left;
+      padding: 24px 0;
+      display: block;
+      transition: opacity 0.15s ease;
+    }
+    .post-card:active {
+      opacity: 0.72;
+    }
+    .post-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+    .post-date {
+      font-size: 13px;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+    }
+    .post-tag {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent-text);
+      background: var(--accent-soft);
+      padding: 3px 9px;
+      border-radius: 6px;
+      letter-spacing: -0.01em;
+    }
+    .post-title {
+      font-family: var(--font-serif);
+      font-size: 21px;
+      font-weight: 700;
+      line-height: 1.38;
+      letter-spacing: -0.02em;
+      margin: 0 0 10px;
+      color: var(--text);
+    }
+    .post-lead {
+      font-size: 14.5px;
+      line-height: 1.65;
+      color: var(--text-secondary);
+      margin: 0;
+      word-break: keep-all;
+    }
+
+    .empty-state {
+      padding: 64px 20px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 14.5px;
+    }
+
+    /* Footer */
+    .site-footer {
+      max-width: var(--max-w);
+      margin: 36px auto 0;
+      padding: 24px 20px 44px;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    /* Detail Top Bar (Smart Hide-on-Scroll) */
+    .detail-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      background: var(--header-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      padding-top: env(safe-area-inset-top);
+      transform: translateY(0);
+      transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
+    }
+    .detail-bar.hidden {
+      transform: translateY(-110%);
+    }
+    .detail-bar-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .back-btn {
+      min-height: 44px;
+      padding: 0 10px 0 4px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--text);
+      border-radius: 10px;
+    }
+    .back-btn svg {
+      width: 20px;
+      height: 20px;
+    }
+    .detail-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .font-group {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--bg-elevated);
+      overflow: hidden;
+    }
+    .font-btn {
+      min-width: 40px;
+      height: 42px;
+      padding: 0 8px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+    .font-btn.active {
+      background: var(--bg-subtle);
+      color: var(--text);
+    }
+
+    /* Article View */
+    .article-shell {
+      padding-top: calc(76px + env(safe-area-inset-top));
+      padding-bottom: 56px;
+    }
+    .article-lead-quote {
+      font-family: var(--font-serif);
+      font-size: 16px;
+      line-height: 1.75;
+      color: var(--accent-text);
+      margin: 0 0 22px;
+      padding-left: 14px;
+      border-left: 2.5px solid var(--accent);
+      word-break: keep-all;
+    }
+    .article-title {
+      font-family: var(--font-serif);
+      font-size: 30px;
+      font-weight: 700;
+      line-height: 1.3;
+      letter-spacing: -0.025em;
+      margin: 0 0 14px;
+      color: var(--text);
+      word-break: keep-all;
+    }
+    .article-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 34px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .article-body {
+      font-size: var(--body-size);
+      line-height: var(--body-lh);
+      color: var(--text);
+      word-break: keep-all;
+    }
+    .article-body p {
+      margin: 0 0 1.45em;
+      letter-spacing: -0.005em;
+    }
+    .article-body h2 {
+      font-family: var(--font-serif);
+      font-size: calc(var(--body-size) * 1.18);
+      font-weight: 700;
+      line-height: 1.45;
+      color: var(--text);
+      margin: 2.4em 0 1em;
+      letter-spacing: -0.015em;
+    }
+    .article-body h2::before {
+      content: "〈";
+      color: var(--accent);
+      margin-right: 1px;
+    }
+    .article-body h2::after {
+      content: "〉";
+      color: var(--accent);
+      margin-left: 1px;
+    }
+
+    /* 3대 사고력 훈련 분석 */
+    .training-section {
+      margin-top: 48px;
+      padding-top: 36px;
+      border-top: 1px solid var(--border-strong);
+    }
+    .training-heading {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent-text);
+      margin: 0 0 6px;
+    }
+    .training-title {
+      font-family: var(--font-serif);
+      font-size: 22px;
+      font-weight: 700;
+      margin: 0 0 22px;
+      color: var(--text);
+    }
+    .training-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px 20px;
+      margin-bottom: 16px;
+    }
+    .training-card-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .training-num {
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      background: var(--accent-soft);
+      color: var(--accent-text);
+      font-size: 13px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .training-card-title {
+      font-size: 16px;
+      font-weight: 700;
+      margin: 0;
+      color: var(--text);
+    }
+    .training-card-body {
+      font-size: calc(var(--body-size) - 1.5px);
+      line-height: 1.8;
+      color: var(--text-secondary);
+      word-break: keep-all;
+    }
+    .training-card-body p {
+      margin: 0 0 12px;
+    }
+    .training-card-body p:last-child {
+      margin-bottom: 0;
+    }
+    .training-card-body ul {
+      margin: 10px 0 0;
+      padding-left: 18px;
+    }
+    .training-card-body li {
+      margin-bottom: 12px;
+    }
+    .training-card-body li:last-child {
+      margin-bottom: 0;
+    }
+    .training-card-body strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    /* Bottom Article Nav */
+    .article-nav {
+      margin-top: 40px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    .nav-card {
+      width: 100%;
+      text-align: left;
+      padding: 16px 18px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-height: 64px;
+      transition: border-color 0.15s ease, transform 0.1s ease;
+    }
+    .nav-card:active {
+      transform: scale(0.99);
+    }
+    .nav-label {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+    .nav-title {
+      font-family: var(--font-serif);
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .nav-list-btn {
+      width: 100%;
+      min-height: 48px;
+      border-radius: 12px;
+      border: 1px solid var(--border-strong);
+      background: transparent;
+      color: var(--text);
+      font-size: 14.5px;
+      font-weight: 600;
+      margin-top: 4px;
+    }
+
+    .view-hidden {
+      display: none !important;
+    }
+
+    @media (min-width: 600px) {
+      .article-title {
+        font-size: 34px;
+      }
+      .training-card {
+        padding: 26px 26px;
+      }
+      .article-nav-pair {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Reading Progress Bar -->
+  <div class="progress-track" id="progressTrack" aria-hidden="true">
+    <div class="progress-fill" id="progressFill"></div>
+  </div>
+
+  <!-- LIST VIEW -->
+  <div id="listView">
+    <header class="list-header">
+      <div class="list-header-inner">
+        <div class="brand">
+          <h1 class="brand-title">Daily Insight</h1>
+          <span class="brand-badge">ARCHIVE</span>
+        </div>
+        <button class="icon-btn" id="listThemeBtn" aria-label="테마 전환" title="다크/라이트 모드 전환"></button>
+      </div>
+    </header>
+
+    <div class="filter-wrap">
+      <div class="filter-scroll" id="categoryFilters" role="tablist" aria-label="분야 필터"></div>
+    </div>
+
+    <main class="container">
+      <div class="count-row" id="postCount"></div>
+      <ul class="post-list" id="postList"></ul>
+    </main>
+
+    <footer class="site-footer">
+      Daily Insight — 매일의 구조적 통찰과 3대 사고력 훈련
+    </footer>
+  </div>
+
+  <!-- DETAIL VIEW -->
+  <div id="detailView" class="view-hidden">
+    <header class="detail-bar" id="detailBar">
+      <div class="detail-bar-inner">
+        <button class="back-btn" id="backBtn" aria-label="목록으로 돌아가기">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M15 18l-6-6 6-6" />
+          </svg>
+          <span>목록</span>
+        </button>
+
+        <div class="detail-controls">
+          <div class="font-group" role="group" aria-label="글자 크기 조절">
+            <button class="font-btn" data-size="sm" aria-label="작게">가-</button>
+            <button class="font-btn" data-size="md" aria-label="보통">가</button>
+            <button class="font-btn" data-size="lg" aria-label="크게">가+</button>
+          </div>
+          <button class="icon-btn" id="detailThemeBtn" aria-label="테마 전환" title="다크/라이트 모드 전환"></button>
+        </div>
+      </div>
+    </header>
+
+    <article class="container article-shell" id="articleContainer"></article>
+  </div>
+
+  <script>
+    // =========================================================================
+    // ARCHIVE DATA (최신 글이 최상단에 오도록 날짜 역순 정렬)
+    // =========================================================================
+    const POSTS = [
+      {
+        id: "2026-12-07-power-grid",
+        date: "2026.12.07",
+        dateFull: "2026년 12월 7일",
+        category: "글로벌/지정학",
+        title: "전선이 그리는 국경",
+        lead: "반도체 공장을 짓는 데는 2년이 걸리지만, 그 공장에 전기를 끌어오는 변압기를 기다리는 데는 3년이 넘게 걸립니다.",
+        sections: [
+          {
+            heading: null,
+            paragraphs: [
+              "2026년 한 해 동안 아마존, 알파벳, 메타, 마이크로소프트, 오라클 등 미국의 대표 빅테크 기업들이 인공지능 인프라에 쏟아붓는 설비투자 규모는 6,750억 달러를 넘어설 것으로 추산됩니다. 인류 역사상 유례를 찾기 힘든 자본의 물결이죠. 그런데 실리콘밸리와 버지니아 데이터센터 밀집 지역에서 지금 벌어지는 풍경은 꽤 기묘합니다. 수억 달러어치의 최신 인공지능 가속기 칩을 사들일 돈은 넘쳐나는데, 정작 건물을 지어놓고도 전기를 연결하지 못해 가동을 미루는 사례가 속출하고 있습니다.",
+              "국제에너지기구(IEA)는 전 세계 데이터센터의 전력 소비량이 2030년까지 두 배 이상 뛰어 연간 945~1,000테라와트시(TWh)에 육박할 것으로 내다봤습니다. 문제는 발전소만이 아닙니다. 로런스 버클리 국립연구소 집계에 따르면 2025년 말 기준 미국 전력망에 연결되기를 기다리는 발전·저장 프로젝트 규모는 2,061기가와트에 달합니다. 2023년 말 2,600기가와트에서 줄어든 것처럼 보이지만 착시입니다. 연결이 빨라져서 줄어든 게 아니라, 2025년 한 해에만 750기가와트가 넘는 프로젝트가 기약 없는 대기를 견디지 못하고 신청을 포기해 버렸기 때문입니다. 미국 최대 전력망 운영 기구인 PJM의 경우 계통 신청부터 상업 가동까지 걸리는 평균 기간이 2008년 2년 미만에서 2025년 8년 이상으로 늘어났습니다.",
+              "2026년 11월 존스홉킨스대학교 연구팀은 이르면 2027년부터 미국 전력망이 변압기와 핵심 전력 설비의 심각한 공급난에 직면할 수 있다는 경고를 내놓았습니다. 인공지능 시대의 승패를 가르는 병목이 더 이상 최첨단 실리콘 칩에만 있지 않다는 뜻입니다. 전선이 멈추면 칩도 멈춥니다."
+            ]
+          },
+          {
+            heading: "희토류라는 오래된 각본",
+            paragraphs: [
+              "지난 십수 년간 언론과 지정학 전문가들이 '자원 무기화'를 말할 때 가장 먼저 꺼내 든 단어는 희토류였습니다. 2010년 센카쿠 열도 영유권 분쟁 당시 중국이 일본에 대한 희토류 수출을 사실상 통제하면서 전 세계가 충격에 빠졌던 기억이 강렬했기 때문입니다. 이후 서방 국가들의 공급망 전략은 줄곧 리튬, 코발트, 희토류처럼 이름부터 생소하고 매장지가 편중된 '희소 광물'을 확보하고, 최첨단 반도체 노광장비의 수출을 통제하는 데 집중되었습니다.",
+              "물론 틀린 진단은 아니었습니다. 하지만 그 프레임에 시선이 묶여 있는 사이, 정작 판을 뒤흔드는 병목은 전혀 다른 곳으로 옮겨갔습니다. 너무 흔하고 오래되어 아무도 전략 자산으로 대접하지 않았던 것들, 바로 구리와 전기강판, 변압기와 송전망입니다.",
+              "구리는 인류가 청동기 시대부터 써온 가장 낡은 산업 금속입니다. 시장이 성숙하고 광산도 칠레와 페루 등 여러 나라에 흩어져 있다는 이유로, 미국 정부조차 2025년에야 비로소 구리를 핵심 광물 목록에 올렸을 정도입니다. 변압기와 송전선 역시 100년 넘게 큰 원리 변화가 없던 구시대 중전기 산업으로 치부되었죠. 첨단 소프트웨어와 금융 자본이 세상을 지배하던 시절, 쇳덩어리를 감고 고압 전선을 까는 일은 마진이 박하고 귀찮은 '굴뚝 산업'일 뿐이었습니다.",
+              "그런데 인공지능과 전동화가 동시에 폭발하자 이 지루한 기반 시설이 하루아침에 국가 안보의 급소로 돌변했습니다. 아무리 정교한 거대언어모델을 설계하고 초미세 공정으로 반도체를 깎아내도, 그 연산을 떠받칠 전기를 전압에 맞게 바꾸고 수백 킬로미터 밖에서 끌어올 물리적 통로가 없으면 모든 혁신은 도면 위에 갇히고 맙니다. 자원 패권의 무대가 땅속의 희귀 원소에서 지상의 '전력 변환·전송 인프라'로 이동한 셈입니다."
+            ]
+          },
+          {
+            heading: "록펠러의 송유관과 베이징의 제련소",
+            paragraphs: [
+              "이 구조를 이해하려면 19세기 말 미국 석유 산업의 역사를 잠시 돌아볼 필요가 있습니다. 존 록펠러가 스탠더드 오일로 제국을 세웠을 때, 그는 위험 부담이 큰 유전 시추에 매달리지 않았습니다. 대신 석유가 소비자에게 닿기 위해 반드시 거쳐야 하는 정유 공장과 철도 운송망, 그리고 송유관을 장악했습니다. 원유를 캐는 사람은 많아도 정제하고 실어 나르는 통로를 독점한 쪽이 결국 가격과 공급의 생사여탈권을 쥔다는 사실을 꿰뚫어 본 겁니다.",
+              "오늘날 구리 시장에서 중국이 구축한 지위가 정확히 그 록펠러의 전략을 빼닮았습니다. 구리 원광석의 주요 매장지는 남미에 있지만, 그 광석을 녹여 전선과 변압기에 쓸 수 있는 순도 높은 전기동으로 만드는 '제련' 공정은 지난 20년간 중국으로 무섭게 빨려 들어갔습니다. 글로벌 파생상품 거래소 그룹 CME의 2026년 11월 분석에 따르면, 중국은 2005년 이후 전 세계 구리 제련 설비 증가분의 약 90퍼센트를 차지했고 이제는 글로벌 제련 능력의 절반 이상을 손에 쥐고 있습니다. 전 세계 구리 정광 수입량의 약 3분의 2가 중국 항구로 향합니다.",
+              "더 놀라운 대목은 최근의 시장 왜곡입니다. 제련 설비가 빠르게 늘고 광석 공급이 빠듯해지면서 제련소가 광산업체로부터 받는 가공 수수료(TC/RC)가 2024년 이후 현물 시장에서 마이너스로 떨어졌고, 2026년 연간 벤치마크 수수료마저 사실상 제로 수준으로 주저앉았습니다. 민간 자본으로 굴러가는 서방 제련소들은 적자를 버티지 못하고 가동률을 낮추거나 문을 닫을 수밖에 없는 환경이죠. 반면 국유기업 비중이 높은 중국 제련소들은 황산이나 금·은 같은 부산물 수익과 정책적 뒷받침을 바탕으로 높은 가동률을 유지하며 시장 점유율을 오히려 끌어올렸습니다. 아이러니하게도 미국은 2024년 한 해에만 약 95만 7,000톤의 구리 스크랩을 해외로 수출했는데, 그중 40퍼센트 이상이 중국으로 건너가 중국의 제련 능력을 살찌웠습니다.",
+              "전력망 그 자체의 격차는 더 선명합니다. 브루킹스연구소 등의 자료를 인용한 분석에 따르면, 중국은 2021년 이후 최근 몇 년 사이 미국 전력망 전체의 역사적 설비 규모를 웃도는 발전 용량을 새로 추가했습니다. 서부 사막의 태양광·풍력 전기를 동부 해안 대도시로 실어 나르는 초고압(UHV) 송전선만 해도 이미 2024년 초 기준 38개 노선을 가동하고 있죠. 초고압 송전선 1킬로미터를 까는 데만 정련 구리가 약 6톤씩 들어갑니다. 국가가 5개년 계획으로 전선을 깔고, 제련소를 키우고, 발전소를 밀어붙인 결과입니다."
+            ]
+          },
+          {
+            heading: "손끝에 묶인 3년의 시간",
+            paragraphs: [
+              "그렇다면 미국이 지금 당장 막대한 보조금을 풀고 관세를 매기면 이 병목이 금방 풀릴까요. 현장의 숫자는 냉정하게 고개를 젓습니다. 에너지 컨설팅 기관 우드맥킨지에 따르면 2025~2026년 미국 대형 전력 변압기의 평균 납기는 128주, 발전소 승압용 변압기는 143~144주에 달합니다. 특수 사양 제품은 주문 후 인도까지 4년을 기다려야 합니다. 불과 5년 전 50~80주였던 대기 시간이 두세 배로 늘어난 겁니다.",
+              "미국은 대형 전력 변압기 수요의 약 80퍼센트를 수입에 의존합니다. 국내 생산을 늘리려 해도 벽이 세 겹이나 가로막고 있습니다. 첫째는 소재입니다. 변압기 철심의 핵심 소재인 방향성 전기강판(GOES)을 미국 내에서 생산하는 공장은 펜실베이니아주에 있는 클리블랜드클리프스의 버틀러 제철소 단 한 곳뿐이며, 그마저도 미국 내 수요의 5분의 1 수준만 감당합니다. 둘째는 시험 설비입니다. 대형 변압기 한 대를 출하하려면 초고압 절연과 단락 내성을 검증하는 대형 시험실에서 며칠씩 테스트를 거쳐야 하는데, 이 시험실 공간은 전 세계적으로 지난 10년간 거의 늘어나지 않았습니다. 셋째는 사람입니다. 변압기 코일을 정밀하게 감는 권선 작업은 자동화가 쉽지 않아 수년간 숙련이 필요한 장인 기술에 가깝습니다. 미국의 변압기 제조 인력은 약 1만 5,000명 수준에 불과한 데다 고령화가 빠르게 진행되고 있습니다.",
+              "이 틈새에서 의외의 지정학적 수혜자로 떠오른 곳이 한국과 유럽, 일본의 중전기 기업들입니다. HD현대일렉트릭, 효성중공업, LS일렉트릭 등 국내 전력기기 3사의 합산 수주잔고는 2026년 1분기 이미 32조 원을 넘어섰습니다. HD현대일렉트릭은 미국 100메가볼트암페어(MVA) 이상 초고압 변압기 시장에서 2025년 점유율 25.7퍼센트로 1위를 기록했고, 2026년 3분기 말 기준 수주잔고만 88억 달러를 돌파해 신규 주문의 인도 시점이 2031년까지 밀려 있는 실정입니다. 반도체 파운드리만큼이나 초고압 변압기 공장이 동맹의 전략 자산으로 대접받는 시대가 열린 겁니다."
+            ]
+          },
+          {
+            heading: "비트의 속도와 원자의 시간표",
+            paragraphs: [
+              "저는 지금 벌어지는 전력망 병목이 단순히 누군가의 정책 실패나 예측 착오 때문만은 아니라고 봅니다. 여기에는 현대 자본주의가 품고 있는 두 가지 시간표의 근본적인 비대칭성이 작동합니다.",
+              "소프트웨어와 금융 자본은 '비트의 속도'로 움직입니다. 빅테크 기업들은 분기마다 새로운 인공지능 모델을 내놓고, 몇 달 만에 수백억 달러의 투자 계획을 발표하며, 시장 점유율을 놓치지 않기 위해 경쟁적으로 데이터센터를 착공합니다. 반면 전력망은 '원자의 시간표'를 따릅니다. 신규 송전선을 짓는 데 선진국 기준 평균 4년에서 8년이 걸립니다. 지역 주민의 반대와 환경 인허가를 넘어야 하고, 땅을 파서 구리선을 묻고, 1기가볼트암페어당 4억 5,000만~5억 달러가 드는 변압기 공장을 새로 세워 숙련공을 키워야 합니다.",
+              "인센티브의 구조도 정반대입니다. 민간 전력 회사들은 규제로 묶인 요금 체계 안에서 수십 년간 정체된 전력 수요에 맞춰 최소한의 유지보수만 하는 쪽이 합리적이었습니다. 변압기 제조사들 역시 과거 수차례의 불황을 겪은 터라, 지금의 호황이 영원할지 확신하지 못한 채 섣불리 공장을 두 배로 늘리기를 주저합니다. 단기 수익성과 주주 가치를 극대화하는 시장 메커니즘이 평시에는 효율적이지만, 수십 년 단위의 거대한 인프라 전환 앞에서는 극도로 느리게 반응하는 겁니다.",
+              "반면 국가가 손실을 떠안고 장기 자본을 밀어 넣는 체제는 단기적인 비효율과 과잉 설비를 감수하는 대신, 물리적 병목을 선점하는 데 강한 면모를 보입니다. 이제 '자원 패권'이라는 말의 정의도 달라져야 합니다. 20세기의 자원 패권이 땅속에 묻힌 원유와 광물을 소유하는 권력이었다면, 21세기의 자원 패권은 에너지를 가공하고 전압을 높여 원하는 곳에 제때 꽂아 넣을 수 있는 '전환과 연결의 능력'입니다.",
+              "화려한 인공지능 시연회 무대 뒤편에는 묵직한 구리 코일과 기름 냄새 배어 있는 변압기, 그리고 수천 킬로미터를 가로지르는 철탑이 서 있습니다. 하늘의 구름처럼 이름 붙인 '클라우드'가 실은 지구상에서 가장 무겁고 느린 쇳덩어리들 위에 올라타 있었던 겁니다. 미래의 패권은 결국 누가 더 똑똑한 알고리즘을 먼저 쓰느냐의 싸움이 아니라, 그 알고리즘에 끊기지 않는 전기를 끝까지 공급할 수 있는 물리적 인내력을 누가 갖췄느냐의 싸움으로 흘러가고 있습니다. 가장 첨단의 시대가 가장 오래된 전선에 발목을 잡혀 있는 이 역설을, 우리는 지금 어떻게 읽어야 할까요."
+            ]
+          }
+        ],
+        training: {
+          insight: [
+            "대중과 언론은 미·중 기술 패권과 자원 안보를 주로 '최첨단 반도체(GPU·노광장비)'와 '희토류·리튬 같은 희소 광물'이라는 하이테크·희소성 프레임으로 소비합니다. 이 칼럼은 시선을 거기서 돌려, 진짜 지정학적 병목이 <strong>구리 제련·방향성 전기강판·변압기·송전망이라는 가장 낡고 평범한 '연결 인프라(미드스트림)'</strong>로 이동했음을 포착했습니다. 특히 그 원인을 단순한 공급 부족이 아니라 <strong>'비트의 속도(금융·AI 자본)'와 '원자의 시간표(전력망·숙련공)' 사이의 구조적 비대칭성</strong>으로 재정의하고, 자원 패권을 '소유'에서 '전환과 연결의 능력'으로 다시 쓴 것이 핵심 관점 전환입니다."
+          ],
+          critiqueIntro: "이 칼럼의 전제와 결론을 정면으로 흔드는 두 가지 강력한 반론이 가능합니다.",
+          critiques: [
+            "<strong>변압기 공급난은 '패권 이동'이 아니라 '조달 관행의 왜곡과 순환적 버블'일 수 있다:</strong> 미국 변압기 납기가 3~4년으로 치솟은 현상을 구조적 패권 위기로 해석하는 것은 과장일 수 있습니다. 실제 업계(2026년 1월 《파워 매거진》 기고 등)에서는 표준형 변전소 제품의 경우 도면 승인 후 12~14개월이면 인도가 가능함에도, 미국 유틸리티 기업들이 제각각 경직된 맞춤형(Custom) 사양과 복잡한 조달 규정을 고집해 스스로 대기 시간을 늘리고 있다는 지적이 나옵니다. 게다가 히타치에너지, 지멘스에너지, 이튼, HD현대일렉트릭 등이 2027~2028년 가동을 목표로 북미 대규모 증설에 나섰고, 빅테크 기업들도 전력망을 기다리지 않고 자체 가스터빈·소형모듈원전(SMR)·에너지저장장치(ESS)를 짓는 '전력망 우회(Behind-the-meter)' 전략으로 선회하고 있습니다. 과거 태양광 모듈이나 전기차 배터리 시장에서 그랬듯, 2029년 이후엔 공급 부족이 아니라 대규모 설비 증설이 부메랑으로 돌아오는 '공급 과잉과 가격 폭락'이 벌어질 가능성이 큽니다.",
+            "<strong>'전력 총량(물량)'이 '연산 효율(기술)'을 이긴다는 20세기식 착각:</strong> 중국의 압도적 발전 설비와 구리 제련 점유율을 AI 경쟁의 결정적 우위로 보는 전제는, 전력을 무작정 많이 쓰는 현재의 1세대 AI 학습 구조가 영원할 것이라는 가정에 기대고 있습니다. 기술 패권의 역사는 늘 원재료와 에너지의 '총량'을 쌓은 쪽이 아니라, '단위 에너지당 효율'을 10배 이상 끌어올린 쪽의 승리였습니다. 실제로 중국의 구리 제련 지배력은 가공 수수료가 마이너스까지 추락한 출혈 경쟁을 국유기업 적자로 떠받친 결과이며, 중국 전력망 역시 2026년 상반기 기준 잠재 풍력·태양광 발전량의 약 9퍼센트가 계통에 수용되지 못해 버려지는(출력제어) 심각한 비효율을 안고 있습니다. 만약 미국이 저전력 추론 칩, 소형 고효율 AI 모델, 구리선을 대체하는 광인터커넥트(실리콘 포토닉스) 기술로 전력 소비 곡선을 꺾어버린다면, 중국이 막대한 부채로 깔아놓은 초고압 송전망과 구리 제련소는 지정학적 무기가 아니라 거대한 '좌초 자산'과 재정 부담으로 전락할 수 있습니다."
+          ],
+          transferIntro: "이 칼럼에서 추출한 핵심 원리—<strong>'가장 화려하고 빠르게 확장하는 최첨단 산업(프론트엔드)의 실제 성장 한계가, 역설적으로 수십 년간 외면받아 온 가장 느리고 숙련 집약적인 물리적 연결층(미드스트림)에 의해 결정되는 현상'</strong>—는 전혀 다른 영역에서도 선명하게 관찰됩니다.",
+          transfers: [
+            "<strong>하이엔드 패션·디자인과 아틀리에 장인 병목:</strong> 글로벌 럭셔리 브랜드나 신생 디자이너 브랜드들은 인공지능 기반 디자인 시뮬레이션, 3D 가상 피팅, 소셜미디어 바이럴을 통해 브랜드 인지도와 수요를 몇 주 만에 전 세계로 폭발시킬 수 있습니다('비트의 속도'). 그러나 정작 제품의 완성도와 브랜드 권위를 결정짓는 것은 수십 년간 숙련된 패턴사, 특수 봉제·가공 장인, 소량 다품종 원단 제직 공장입니다('원자의 시간표'). 화려한 마케팅과 디자인 역량이 평준화될수록, 진짜 진입 장벽과 해자(Moat)는 결국 대체 불가능한 물리적 생산·가공 공정을 누가 확보했느냐로 회귀합니다.",
+            "<strong>디지털 헬스케어와 의료 현장 인프라:</strong> 인공지능 진단 알고리즘과 웨어러블 기기가 아무리 정교해져 질병을 몇 초 만에 조기 예측하더라도, 실제 환자의 예후를 바꾸는 것은 병상 회전율, 숙련된 간호 인력, 응급 이송 체계라는 낡고 노동집약적인 물리적 의료망입니다. 디지털 진단 속도가 빨라질수록 오히려 물리적 치료 현장의 대기열(Queue)만 길어지는 역설이 발생하며, 이는 AI 데이터센터가 늘어날수록 전력망 대기열이 막히는 구조와 정확히 같은 메커니즘입니다."
+          ]
+        }
+      },
+      {
+        id: "2026-12-06-serendipity",
+        date: "2026.12.06",
+        dateFull: "2026년 12월 6일",
+        category: "인문/라이프스타일·심리",
+        title: "마찰 없는 세계의 우연",
+        lead: "당신의 취향을 완벽하게 맞히는 알고리즘은, 사실 어제의 당신을 내일에 복제하고 있을 뿐입니다.",
+        sections: [
+          {
+            heading: null,
+            paragraphs: [
+              "2006년, 당시 DVD 대여 사업에서 스트리밍으로 넘어가려던 넷플릭스는 흥미로운 대회를 하나 열었습니다. 자사의 영화 추천 알고리즘 정확도를 10퍼센트 끌어올리는 팀에게 100만 달러의 상금을 걸었던 겁니다. 전 세계 데이터 과학자들이 매달려 3년 만에 목표치를 달성했죠. 그런데 정작 넷플릭스는 이 우승 알고리즘을 서비스에 전면 도입하지 않았습니다. 우승 모델이 너무 복잡해서 실제 서비스에 얹기 어려웠던 탓도 있지만, 더 근본적인 변화가 일어났기 때문입니다. 사람들이 매기는 '별점'보다, 사용자가 언제 재생을 멈추고 어떤 썸네일에 시선을 몇 초 머무르는지 같은 무의식적 행동 데이터가 훨씬 정확한 예측 도구가 된 겁니다.",
+              "그로부터 20년이 흐른 지금, 우리는 별점을 매길 필요조차 없는 시대에 살고 있습니다. 아침에 눈을 떠 스마트폰을 켜면 영상 플랫폼이 밤사이 내가 좋아할 만한 클립을 띄워 놓고, 출근길 음악 앱은 내 기분에 딱 맞는 플레이리스트를 흘려보내며, 점심시간 쇼핑 앱은 내가 미처 검색하지도 않은 옷을 첫 화면에 배치합니다. 실패할 확률이 극도로 낮아진 삶입니다. 취향의 낭비가 사라졌죠. 그런데 문득 이런 질문에 다다릅니다. 우리가 덜 실패하는 대가로 조용히 잃어버린 것은 무엇일까요."
+            ]
+          },
+          {
+            heading: "필터 버블 너머의 문제",
+            paragraphs: [
+              "추천 알고리즘을 비판할 때 언론과 학계가 가장 자주 꺼내 드는 단어는 '필터 버블'입니다. 2011년 엘리 패리저가 《필터 버블》에서 대중화한 이 개념은, 알고리즘이 사용자가 보고 싶은 정보만 보여주면서 정치적 확증 편향과 사회적 양극화를 심화시킨다는 경고에 초점을 맞춥니다. 일리 있는 지적입니다. 하지만 이 프레임에만 머무르면 더 거대하고 조용한 변화를 놓치게 됩니다.",
+              "진짜 문제는 정치적 이념의 분열만이 아닙니다. 우리의 미감, 호기심, 일상적 감각 전반에서 '예기치 못한 마찰'이 증발하고 있다는 점입니다. 과거의 문화 소비에는 늘 약간의 불편함과 우연이 섞여 있었습니다. 서점에 특정 소설을 사러 갔다가 바로 옆 서가에 꽂힌 낯선 철학서의 제목에 시선이 붙잡히고, 라디오를 틀어놓았다가 평소라면 절대 검색하지 않았을 오래된 재즈 연주에 마음을 빼앗기는 식이었죠. 그 과정은 비효율적이었습니다. 원치 않는 곡을 들어야 했고, 재미없는 책의 첫 장을 넘기는 수고를 감수해야 했습니다.",
+              "초개인화 알고리즘은 바로 그 비효율과 마찰을 기술적으로 제거하는 데 성공했습니다. 그런데 인간의 사고와 취향은 원래 편안한 확인이 아니라 낯선 충돌에서 확장됩니다. 마찰이 사라진 세계에서는 불쾌함도 사라지지만, 나를 흔들어 놓는 우연한 발견 역시 설 자리를 잃게 됩니다."
+            ]
+          },
+          {
+            heading: "세렌딥의 세 왕자가 잃어버린 것",
+            paragraphs: [
+              "'우연한 발견'을 뜻하는 세렌디피티(Serendipity)라는 말은 1754년 영국의 문필가 호러스 월폴이 친구에게 보낸 편지에서 처음 만들었습니다. 페르시아 우화 〈세렌딥의 세 왕자〉에서 따온 표현이죠. 세 왕자는 여행 중에 애초에 찾으려던 것이 아닌 전혀 다른 단서들을 우연히 마주치고, 이를 예리하게 추론해 뜻밖의 진실에 도달합니다. 월폴이 강조한 세렌디피티는 그저 길에서 돈을 줍는 식의 맹목적 행운이 아니었습니다. '우연한 마주침'과 그것을 알아보는 '열린 지성'이 결합할 때 비로소 발생하는 사건이었습니다.",
+              "1995년 MIT 미디어랩의 니콜라스 네그로폰테는 《디지털이다》에서 미래의 미디어가 개인의 관심사만 모아 발행하는 '데일리 미(Daily Me)'로 진화할 것이라고 예견했습니다. 당시만 해도 그것은 해방의 비전처럼 들렸습니다. 신문 편집국장이나 방송국 편성국장이 일방적으로 정해준 메뉴 대신, 내가 원하는 정보만 골라 소비할 수 있다는 약속이었으니까요.",
+              "하지만 오늘날 완성된 '데일리 미'는 해방보다는 정교한 평준화에 가깝습니다. 미국의 문화 비평가 카일 차이카는 〈더버지〉 기고와 2024년 저서 《필터월드》에서 흥미로운 현상을 짚어냈습니다. 그는 서울 성수동이든, 뉴욕 브루클린이든, 도쿄 시부야든 전 세계의 트렌디한 카페와 공유 오피스, 숙박 공간이 똑같은 흰 벽과 원목 테이블, 에디슨 전구, 관엽식물로 채워지는 현상을 '에어스페이스(AirSpace)'라고 불렀습니다. 각자 개성 있는 공간을 찾아다닌 결과인데, 정작 도달한 풍경은 전 세계 어디서나 똑같아진 겁니다. 추천 알고리즘이 '가장 많은 사람이 거부감 없이 좋아요를 누르는 미학'을 전 세계로 복제해 냈기 때문입니다.",
+              "음악 산업도 사정은 다르지 않습니다. 스포티파이 같은 스트리밍 플랫폼에서는 노래가 30초 이상 재생되어야 비로소 수익으로 집계됩니다. 게다가 알고리즘은 사용자가 '건너뛰기(Skip)' 버튼을 누르는 순간 그 곡의 추천 점수를 깎아내립니다. 결과적으로 창작자들은 30초 안에 청취자를 붙잡기 위해 전주를 없애거나, 아예 거슬리지 않고 흘려듣기 좋은 '무드 플레이리스트'용 배경음악을 만드는 쪽으로 쏠리게 됩니다. 튀지 않아야 살아남는 구조입니다. 개성을 극대화해 준다는 알고리즘이 역설적으로 문화를 안전한 평균값으로 수렴시키고 있는 셈입니다."
+            ]
+          },
+          {
+            heading: "탐색과 활용의 비대칭",
+            paragraphs: [
+              "그렇다면 플랫폼 기업들이 악의를 품고 사람들의 우연을 빼앗는 걸까요. 저는 그렇게 생각하지 않습니다. 여기에는 훨씬 건조하고 구조적인 수학적 인센티브가 작동합니다.",
+              "추천 알고리즘 설계에는 '탐색(Exploration)'과 '활용(Exploitation)'의 딜레마라는 고전적인 개념이 있습니다. '활용'은 사용자가 이미 좋아한다고 확인된 데이터를 바탕으로 가장 실패 확률이 낮은 콘텐츠를 계속 밀어주는 전략입니다. 반면 '탐색'은 사용자가 아직 접해보지 않은 낯선 영역의 콘텐츠를 던져주어 새로운 취향을 발굴해 보는 시도죠.",
+              "문제는 두 전략의 비용과 보상이 극도로 비대칭적이라는 데 있습니다. '활용'은 즉각적인 체류 시간과 클릭률, 광고 수익으로 돌아옵니다. 반면 '탐색'은 실패할 확률이 높습니다. 낯선 콘텐츠를 띄웠다가 사용자가 지루함을 느껴 앱을 꺼버리면, 당장 오늘의 지표가 떨어집니다. 분기 실적과 일일 체류 시간으로 평가받는 플랫폼 입장에서, 단기 이탈을 감수하고 과감한 탐색에 배팅할 유인은 크지 않습니다. 설령 탐색을 섞더라도 기존 취향의 아주 가까운 주변부만 살짝 건드리는 '안전한 변주'에 그치기 마련이죠.",
+              "이 지점에서 우리는 '개인화'라는 단어를 다시 정의해야 합니다. 지금 우리가 경험하는 초개인화는 나의 숨겨진 가능성을 열어주는 발견의 도구가 아닙니다. 과거에 내가 클릭했던 흔적들을 가장 효율적으로 재조합해 현재의 나에게 되돌려주는 '자기 복제 최적화'에 가깝습니다. 알고리즘은 내가 어제 좋아했던 것을 정확히 알지만, 내가 내일 어떤 낯선 충격으로 변하고 싶은지는 알지 못합니다. 데이터는 언제나 과거형이기 때문입니다."
+            ]
+          },
+          {
+            heading: "의도된 우연이라는 역설",
+            paragraphs: [
+              "물론 플랫폼들도 사용자가 똑같은 추천에 질려 이탈하는 현상을 경계합니다. 그래서 추천 엔진 안에 일정 비율의 무작위성을 섞어 '인공 세렌디피티'를 구현하려 애씁니다. 하지만 시스템이 이탈률을 통제하면서 배급해 주는 우연은 본질적으로 관리된 변주에 불과합니다. 진짜 우연은 내가 원하지 않았던 타이밍에, 나의 기존 취향과 충돌하며, 때로는 약간의 불쾌감과 당혹감을 동반한 채 찾아옵니다.",
+              "저는 앞으로의 시대에 가장 희소한 역량이 '정보를 빠르게 찾는 능력'이 아니라 '알고리즘 바깥의 마찰을 스스로 설계하는 능력'이 될 것이라고 봅니다. 검색창의 자동완성을 따라가지 않고, 추천 피드의 끝없는 스크롤에서 한 발 비켜서서, 아무런 인과관계가 없는 서가 앞에 멈춰 서 보는 일입니다. 효율과 쾌적함이 기본값이 된 세상에서, 약간의 지루함과 실패를 기꺼이 감수하는 태도 자체가 하나의 지적 전략이 된 겁니다.",
+              "완벽하게 길들여진 취향은 편안하지만 결코 우리를 낯선 곳으로 데려다주지 않습니다. 오늘 당신의 화면을 채운 추천 목록 가운데, 당신의 기존 생각을 단 한 번이라도 불편하게 흔들어 놓은 것은 몇 개나 되었나요."
+            ]
+          }
+        ],
+        training: {
+          insight: [
+            "대중과 언론은 추천 알고리즘의 부작용을 주로 '정치적 확증 편향(필터 버블)'이라는 이념적·도덕적 프레임으로 소비합니다. 이 칼럼은 시선을 거기서 돌려, 문제를 <strong>'마찰 제거에 따른 문화적 평준화와 탐색의 위축'</strong>이라는 구조적 메커니즘으로 재정의했습니다. 특히 '개인화'를 고유한 취향의 개화가 아니라, 과거 데이터에 미래를 가두는 <strong>'자기 복제 최적화'</strong>로 뒤집어 본 것이 핵심 관점 전환입니다."
+          ],
+          critiqueIntro: "이 칼럼의 전제 자체를 정면으로 흔드는 두 가지 강력한 반론이 가능합니다.",
+          critiques: [
+            "<strong>과거의 '세렌디피티'는 낭만화된 신화다:</strong> 알고리즘 이전 시대에 대중이 누린 우연한 발견은 사실 소수의 방송국 PD, 출판사 편집자, 갤러리스트라는 '인간 게이트키퍼'가 허락한 좁은 울타리 안의 우연에 불과했습니다. 과거에는 주류 유통망에 들지 못한 비주류 음악가나 독립 창작자가 관객을 만날 기회 자체가 봉쇄되어 있었죠. 오히려 추천 알고리즘은 거대 자본의 마케팅 없이도 극소수의 니치 취향과 무명 창작자를 국경 넘어 연결해 주며, 역사상 가장 넓은 '롱테일 세렌디피티'를 열어주었습니다. 에어스페이스 같은 평준화는 알고리즘 탓이라기보다 전 세계 도시 중산층의 소비 자본화가 낳은 결과일 수 있습니다.",
+            "<strong>최신 알고리즘은 '활용'에만 머무르지 않는다:</strong> 플랫폼이 단기 이탈을 두려워해 기존 취향만 복제한다는 전제는 1세대 협업 필터링에는 맞지만, 틱톡의 포유(For You) 피드 같은 현대적 추천 엔진의 작동 원리와는 어긋납니다. 똑같은 콘텐츠만 반복하면 사용자의 도파민 피로도가 급격히 올라가 오히려 이탈이 빨라지기 때문에, 최신 플랫폼들은 강화학습 기반으로 의도적인 '탐색(Exploration)'과 무작위 변동을 핵심 동력으로 삼습니다. 즉, 우연이 사라진 것이 아니라 우연의 발생 방식이 물리적 공간에서 통계적 확률로 이동했을 뿐이며, 인간이 느끼는 획일성은 알고리즘의 한계가 아니라 결국 '인간 본연의 안전 지향적 소비 습성'이 데이터로 투명하게 드러난 결과일 뿐입니다."
+          ],
+          transferIntro: "이 칼럼에서 추출한 핵심 메커니즘—<strong>'단기 실패(마찰)를 줄이기 위해 검증된 패턴(활용)에 최적화할수록, 장기적 다양성과 돌파구(탐색)가 고갈되는 현상'</strong>—은 전혀 다른 영역에서도 동일하게 작동합니다.",
+          transfers: [
+            "<strong>기업 채용과 조직 문화(HR):</strong> 데이터 기반 역량 평가와 정교한 '컬처 핏(Culture Fit)' 검증을 도입할수록 채용 실패와 조직 내 갈등(단기 마찰)은 줄어듭니다. 하지만 기존 성공 방정식에 꼭 맞는 인재만 복제해 뽑다 보면, 시장 패러다임이 급변할 때 기존 관성을 깰 '돌연변이 인재(탐색)'가 조직 안에 남아 있지 않아 기업 전체가 취약해집니다.",
+            "<strong>도시 상권과 공간 디자인:</strong> 유동 인구 데이터와 검증된 흥행 공식(대형 프랜차이즈, 천편일률적인 인스타그래머블 팝업스토어)으로 상권을 채우면 단기 집객과 임대 수익(활용)은 극대화됩니다. 그러나 낡고 변칙적인 골목에서 우연히 자라나던 실험적 공방이나 독립 상점(탐색)이 임대료와 효율성 논리에 밀려 사라지면, 결국 그 상권만의 고유한 매력이 소멸해 장기적으로는 상권 전체의 수명이 단축됩니다."
+          ]
+        }
+      }
+    ];
+
+    const CATEGORIES = [
+      "전체",
+      "글로벌/지정학",
+      "국내/경제·사회",
+      "테크/비즈니스",
+      "디자인/미술/문화",
+      "인문/라이프스타일·심리"
+    ];
+
+    const FONT_SIZES = {
+      sm: { size: "15.5px", lh: "1.82" },
+      md: { size: "17px", lh: "1.88" },
+      lg: { size: "19px", lh: "1.92" }
+    };
+
+    const SUN_ICON = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>`;
+    const MOON_ICON = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>`;
+
+    // State
+    let currentCategory = "전체";
+    let currentPostId = null;
+    let lastScrollY = 0;
+
+    // Elements
+    const listView = document.getElementById("listView");
+    const detailView = document.getElementById("detailView");
+    const categoryFiltersEl = document.getElementById("categoryFilters");
+    const postCountEl = document.getElementById("postCount");
+    const postListEl = document.getElementById("postList");
+    const articleContainer = document.getElementById("articleContainer");
+    const detailBar = document.getElementById("detailBar");
+    const progressTrack = document.getElementById("progressTrack");
+    const progressFill = document.getElementById("progressFill");
+    const backBtn = document.getElementById("backBtn");
+    const listThemeBtn = document.getElementById("listThemeBtn");
+    const detailThemeBtn = document.getElementById("detailThemeBtn");
+    const themeColorMeta = document.getElementById("theme-color-meta");
+
+    // Theme
+    function applyTheme(theme) {
+      document.documentElement.setAttribute("data-theme", theme);
+      const icon = theme === "dark" ? SUN_ICON : MOON_ICON;
+      listThemeBtn.innerHTML = icon;
+      detailThemeBtn.innerHTML = icon;
+      themeColorMeta.setAttribute("content", theme === "dark" ? "#111111" : "#faf9f6");
+      try { localStorage.setItem("di_theme", theme); } catch (e) {}
+    }
+
+    function toggleTheme() {
+      const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      applyTheme(next);
+    }
+
+    // Font Size
+    function applyFontSize(key) {
+      const cfg = FONT_SIZES[key] || FONT_SIZES.md;
+      document.documentElement.style.setProperty("--body-size", cfg.size);
+      document.documentElement.style.setProperty("--body-lh", cfg.lh);
+      document.querySelectorAll(".font-btn").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.size === key);
+      });
+      try { localStorage.setItem("di_font", key); } catch (e) {}
+    }
+
+    // Filters
+    function renderFilters() {
+      categoryFiltersEl.innerHTML = CATEGORIES.map((cat) => `
+        <button
+          class="filter-chip ${cat === currentCategory ? "active" : ""}"
+          role="tab"
+          aria-selected="${cat === currentCategory}"
+          data-category="${cat}"
+        >${cat}</button>
+      `).join("");
+
+      categoryFiltersEl.querySelectorAll(".filter-chip").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          currentCategory = btn.dataset.category;
+          renderFilters();
+          renderPostList();
+        });
+      });
+    }
+
+    // List
+    function renderPostList() {
+      const filtered = currentCategory === "전체"
+        ? POSTS
+        : POSTS.filter((p) => p.category === currentCategory);
+
+      postCountEl.textContent = `총 ${filtered.length}편의 인사이트`;
+
+      if (filtered.length === 0) {
+        postListEl.innerHTML = `<li class="empty-state">아직 이 분야에 등록된 인사이트가 없습니다.</li>`;
+        return;
+      }
+
+      postListEl.innerHTML = filtered.map((post) => `
+        <li class="post-item">
+          <button class="post-card" data-id="${post.id}">
+            <div class="post-meta">
+              <span class="post-date">${post.date}</span>
+              <span class="post-tag">${post.category}</span>
+            </div>
+            <h2 class="post-title">${post.title}</h2>
+            <p class="post-lead">${post.lead}</p>
+          </button>
+        </li>
+      `).join("");
+
+      postListEl.querySelectorAll(".post-card").forEach((card) => {
+        card.addEventListener("click", () => openPost(card.dataset.id, true));
+      });
+    }
+
+    // Detail
+    function openPost(id, pushHash) {
+      const idx = POSTS.findIndex((p) => p.id === id);
+      if (idx === -1) return;
+      const post = POSTS[idx];
+      currentPostId = id;
+
+      const newerPost = idx > 0 ? POSTS[idx - 1] : null;
+      const olderPost = idx < POSTS.length - 1 ? POSTS[idx + 1] : null;
+
+      const sectionsHtml = post.sections.map((sec) => `
+        ${sec.heading ? `<h2>${sec.heading}</h2>` : ""}
+        ${sec.paragraphs.map((p) => `<p>${p}</p>`).join("")}
+      `).join("");
+
+      const navCards = [];
+      if (newerPost) {
+        navCards.push(`
+          <button class="nav-card" data-nav-id="${newerPost.id}">
+            <span class="nav-label">← 다음 글 · ${newerPost.date}</span>
+            <span class="nav-title">${newerPost.title}</span>
+          </button>
+        `);
+      }
+      if (olderPost) {
+        navCards.push(`
+          <button class="nav-card" data-nav-id="${olderPost.id}">
+            <span class="nav-label">이전 글 · ${olderPost.date} →</span>
+            <span class="nav-title">${olderPost.title}</span>
+          </button>
+        `);
+      }
+
+      articleContainer.innerHTML = `
+        <p class="article-lead-quote">${post.lead}</p>
+        <h1 class="article-title">${post.title}</h1>
+        <div class="article-meta">
+          <span class="post-date">${post.dateFull}</span>
+          <span class="post-tag">${post.category}</span>
+        </div>
+
+        <div class="article-body">
+          ${sectionsHtml}
+        </div>
+
+        <section class="training-section" aria-label="3대 사고력 훈련 분석">
+          <p class="training-heading">Critical Thinking</p>
+          <h2 class="training-title">3대 사고력 훈련 분석</h2>
+
+          <div class="training-card">
+            <div class="training-card-header">
+              <span class="training-num">1</span>
+              <h3 class="training-card-title">핵심 통찰 (관점 전환)</h3>
+            </div>
+            <div class="training-card-body">
+              ${post.training.insight.map((p) => `<p>${p}</p>`).join("")}
+            </div>
+          </div>
+
+          <div class="training-card">
+            <div class="training-card-header">
+              <span class="training-num">2</span>
+              <h3 class="training-card-title">비판적 사고 (강한 반론)</h3>
+            </div>
+            <div class="training-card-body">
+              <p>${post.training.critiqueIntro}</p>
+              <ul>
+                ${post.training.critiques.map((c) => `<li>${c}</li>`).join("")}
+              </ul>
+            </div>
+          </div>
+
+          <div class="training-card">
+            <div class="training-card-header">
+              <span class="training-num">3</span>
+              <h3 class="training-card-title">사고의 확장 (타 영역 전이)</h3>
+            </div>
+            <div class="training-card-body">
+              <p>${post.training.transferIntro}</p>
+              <ul>
+                ${post.training.transfers.map((t) => `<li>${t}</li>`).join("")}
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <nav class="article-nav" aria-label="글 이동">
+          ${navCards.length ? `<div class="${navCards.length > 1 ? "article-nav-pair" : ""}">${navCards.join("")}</div>` : ""}
+          <button class="nav-list-btn" id="bottomListBtn">전체 목차로 돌아가기</button>
+        </nav>
+      `;
+
+      articleContainer.querySelectorAll("[data-nav-id]").forEach((btn) => {
+        btn.addEventListener("click", () => openPost(btn.dataset.navId, true));
+      });
+      document.getElementById("bottomListBtn").addEventListener("click", () => closePost(true));
+
+      listView.classList.add("view-hidden");
+      detailView.classList.remove("view-hidden");
+      progressTrack.classList.add("visible");
+      detailBar.classList.remove("hidden");
+
+      window.scrollTo({ top: 0, behavior: "instant" });
+      lastScrollY = 0;
+      updateScrollUI();
+
+      if (pushHash) {
+        history.pushState({ postId: id }, "", `#${id}`);
+      }
+      document.title = `${post.title} — Daily Insight`;
+    }
+
+    function closePost(pushHash) {
+      currentPostId = null;
+      detailView.classList.add("view-hidden");
+      listView.classList.remove("view-hidden");
+      progressTrack.classList.remove("visible");
+      progressFill.style.width = "0%";
+      detailBar.classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: "instant" });
+
+      if (pushHash && location.hash) {
+        history.pushState({}, "", location.pathname + location.search);
+      }
+      document.title = "Daily Insight — 매일의 구조적 통찰과 3대 사고력 훈련";
+    }
+
+    // Smart Hide-on-Scroll & Progress Bar
+    function updateScrollUI() {
+      if (!currentPostId) return;
+      const scrollTop = window.scrollY || document.documentElement.scrollTop || 0;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+      progressFill.style.width = `${pct}%`;
+
+      if (scrollTop < 48) {
+        detailBar.classList.remove("hidden");
+      } else if (scrollTop > lastScrollY + 6) {
+        detailBar.classList.add("hidden");
+      } else if (scrollTop < lastScrollY - 6) {
+        detailBar.classList.remove("hidden");
+      }
+      lastScrollY = scrollTop;
+    }
+
+    let scrollTicking = false;
+    window.addEventListener("scroll", () => {
+      if (!scrollTicking) {
+        window.requestAnimationFrame(() => {
+          updateScrollUI();
+          scrollTicking = false;
+        });
+        scrollTicking = true;
+      }
+    }, { passive: true });
+
+    // Events
+    listThemeBtn.addEventListener("click", toggleTheme);
+    detailThemeBtn.addEventListener("click", toggleTheme);
+    backBtn.addEventListener("click", () => closePost(true));
+    document.querySelectorAll(".font-btn").forEach((btn) => {
+      btn.addEventListener("click", () => applyFontSize(btn.dataset.size));
+    });
+
+    window.addEventListener("popstate", () => {
+      const hashId = location.hash.replace(/^#/, "");
+      if (hashId && POSTS.some((p) => p.id === hashId)) {
+        openPost(hashId, false);
+      } else {
+        closePost(false);
+      }
+    });
+
+    // Init
+    (function init() {
+      let savedTheme = "dark";
+      let savedFont = "md";
+      try {
+        savedTheme = localStorage.getItem("di_theme") || "dark";
+        savedFont = localStorage.getItem("di_font") || "md";
+      } catch (e) {}
+      applyTheme(savedTheme);
+      applyFontSize(savedFont);
+      renderFilters();
+      renderPostList();
+
+      const initialHash = location.hash.replace(/^#/, "");
+      if (initialHash && POSTS.some((p) => p.id === initialHash)) {
+        openPost(initialHash, false);
+      }
+    })();
+  </script>
+</body>
+</html>
